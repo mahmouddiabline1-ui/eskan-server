@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة العلاقات - إسكان الرؤيا البيضاء</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            overflow: hidden;
+        }
+        
+        .crm-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        .crm-header {
+            background: linear-gradient(135deg, #192739 0%, #0f1c2b 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .crm-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .crm-header .logo {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .crm-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .crm-iframe-container {
+            flex: 1;
+            position: relative;
+            background: white;
+        }
+        
+        .crm-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #192739;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .crm-header {
+                padding: 1rem;
+            }
+            
+            .crm-header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .crm-actions {
+                gap: 0.5rem;
+            }
+            
+            .btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="crm-container">
+        <!-- Header -->
+        <div class="crm-header">
+            <h1>
+                <span class="logo">ERB</span>
+                <span>إسكان الرؤيا البيضاء - نظام إدارة العلاقات</span>
+            </h1>
+            <div class="crm-actions">
+                <a href="dashboard-react.html" class="btn btn-primary">
+                    <span>←</span>
+                    <span>العودة للوحة التحكم</span>
+                </a>
+                <button class="btn btn-secondary" onclick="refreshCRM()">
+                    <span>↻</span>
+                    <span>تحديث</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- CRM Iframe Container -->
+        <div class="crm-iframe-container">
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">جاري تحميل نظام إدارة العلاقات...</div>
+            </div>
+            <iframe 
+                id="crmFrame"
+                class="crm-iframe"
+                src="vtigercrm/index.php"
+                title="vTiger CRM"
+                allowfullscreen
+                onload="handleFrameLoad()"
+            ></iframe>
+        </div>
+    </div>
+    
+    <script>
+        function handleFrameLoad() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                loadingOverlay.style.display = 'none';
+            }
+        }
+        
+        function refreshCRM() {
+            const crmFrame = document.getElementById('crmFrame');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                loadingOverlay.style.display = 'flex';
+            }
+            if (crmFrame) {
+                crmFrame.src = crmFrame.src;
+            }
+        }
+        
+        // Handle iframe errors
+        window.addEventListener('error', function(e) {
+            console.error('Error loading CRM:', e);
+        });
+        
+        // Check if iframe loaded successfully
+        setTimeout(function() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay && loadingOverlay.style.display !== 'none') {
+                loadingOverlay.innerHTML = `
+                    <div style="text-align: center;">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text" style="margin-top: 1rem;">
+                            استغرق التحميل وقتاً طويلاً. 
+                            <br>
+                            <a href="vtigercrm/index.php" target="_blank" style="color: #192739; text-decoration: underline;">
+                                افتح في نافذة جديدة
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }, 10000); // بعد 10 ثوان
+    </script>
+</body>
+</html>
+
+
+
+

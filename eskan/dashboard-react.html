@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <link rel="icon" type="image/png" href="images/logo.PNG" />
+    <link rel="apple-touch-icon" href="images/logo.PNG" />
+    <title>لوحة التحكم - إسكان الرؤيا البيضاء</title>
+    
+    <!-- Cairo Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Glassmorphism Base Styles */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.8),
+                transparent
+            );
+            z-index: 1;
+        }
+        
+        .glass-panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.8),
+                transparent,
+                rgba(255, 255, 255, 0.3)
+            );
+            z-index: 1;
+        }
+        
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                4px 0 24px rgba(0, 0, 0, 0.1),
+                inset 1px 0 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .glass-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.7),
+                transparent
+            );
+        }
+        
+        .glass-table {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+        }
+        
+        .glass-input {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .glass-input option {
+            background: rgba(51, 51, 51, 0.95);
+            color: white;
+        }
+        
+        .glass-button {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .glass-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .text-glass {
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .text-glass-muted {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .rtl {
+            direction: rtl;
+        }
+        .ltr {
+            direction: ltr;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="font-cairo">
+    <!-- API Configuration - البيانات من قاعدة البيانات فقط -->
+    <script>
+        // API Base URL - نفس المصدر الذي يستخدمه dashboard.html
+        window.API_BASE_URL = window.location.origin + '/api';
+        
+        // Initialize data placeholders - فقط من API
+        window.properties = [];
+        window.clients = [];
+        window.projects = [];
+        window.dataLoaded = false;
+        
+        // Load data from API ONLY - بدون fallback لـ data.js
+        (async function() {
+            try {
+                console.log('=== جاري جلب البيانات من قاعدة البيانات ===');
+                
+                // جلب العقارات من API
+                const propertiesResponse = await fetch(window.API_BASE_URL + '/properties.php');
+                
+                if (!propertiesResponse.ok) {
+                    throw new Error(`HTTP error! status: ${propertiesResponse.status}`);
+                }
+                
+                const propertiesResult = await propertiesResponse.json();
+                
+                if (propertiesResult.success && propertiesResult.data) {
+                    window.properties = propertiesResult.data;
+                    console.log('✅ تم جلب البيانات من قاعدة البيانات بنجاح');
+                    console.log('عدد العقارات:', window.properties.length);
+                    
+                    // طباعة أول عقار للتحقق
+                    if (window.properties.length > 0) {
+                        console.log('عينة من البيانات:', window.properties[0]);
+                    }
+                } else {
+                    console.error('❌ خطأ في جلب البيانات:', propertiesResult.message);
+                    window.properties = [];
+                    alert('خطأ في الاتصال بقاعدة البيانات. يرجى التحقق من الإعدادات.');
+                }
+                
+                // جلب العملاء من API
+                try {
+                    const clientsResponse = await fetch(window.API_BASE_URL + '/clients.php');
+                    if (clientsResponse.ok) {
+                        const clientsResult = await clientsResponse.json();
+                        if (clientsResult.success && clientsResult.data) {
+                            window.clients = clientsResult.data;
+                            console.log('✅ تم جلب العملاء من API:', window.clients.length);
+                        }
+                    }
+                } catch (error) {
+                    console.warn('⚠️ خطأ في جلب العملاء:', error);
+                    window.clients = [];
+                }
+                
+                // جلب المشاريع من API
+                try {
+                    const projectsResponse = await fetch(window.API_BASE_URL + '/projects.php');
+                    if (projectsResponse.ok) {
+                        const projectsResult = await projectsResponse.json();
+                        if (projectsResult.success && projectsResult.data) {
+                            window.projects = projectsResult.data;
+                            console.log('✅ تم جلب المشاريع من API:', window.projects.length);
+                        }
+                    }
+                } catch (error) {
+                    console.warn('⚠️ خطأ في جلب المشاريع:', error);
+                    window.projects = [];
+                }
+                
+                console.log('📊 الإحصائيات:', {
+                total: window.properties.length,
+                forSale: window.properties.filter(p => p.status === 'للبيع').length,
+                forRent: window.properties.filter(p => p.status === 'للإيجار').length,
+                featured: window.properties.filter(p => p.featured).length
+            });
+                
+                window.dataLoaded = true;
+                
+                // Trigger custom event when data is loaded
+                window.dispatchEvent(new CustomEvent('dashboardDataLoaded', {
+                    detail: { 
+                        properties: window.properties,
+                        clients: window.clients,
+                        projects: window.projects
+                    }
+                }));
+                
+            } catch (error) {
+                console.error('❌ خطأ في الاتصال بالخادم:', error);
+                console.error('تفاصيل الخطأ:', error.message);
+                window.properties = [];
+                window.clients = [];
+                window.projects = [];
+                window.dataLoaded = true;
+                
+                // إظهار رسالة خطأ واضحة
+                document.body.innerHTML = `
+                    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; background: #f8f9fa;">
+                        <h2 style="color: #dc3545; margin-bottom: 20px;">❌ خطأ في الاتصال بقاعدة البيانات</h2>
+                        <p style="color: #6c757d; margin-bottom: 10px;">يرجى التحقق من:</p>
+                        <ul style="text-align: right; color: #6c757d;">
+                            <li>اتصال قاعدة البيانات في ملف config.php</li>
+                            <li>وجود ملفات API في مجلد api/</li>
+                            <li>اتصال الإنترنت</li>
+                        </ul>
+                        <p style="color: #6c757d; margin-top: 20px;">تفاصيل الخطأ: ${error.message}</p>
+                        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; background: #192739; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            إعادة تحميل الصفحة
+                        </button>
+                    </div>
+                `;
+                
+                window.dispatchEvent(new CustomEvent('dashboardDataLoaded'));
+            }
+        })();
+        
+        // منع تحميل data.js إذا حاول أي كود آخر تحميله
+        const originalCreateElement = document.createElement;
+        document.createElement = function(tagName) {
+            const element = originalCreateElement.call(document, tagName);
+            if (tagName === 'script' && element.src && element.src.includes('data.js')) {
+                console.warn('⚠️ تم منع تحميل data.js - البيانات تأتي من API فقط');
+                return element; // نعيد العنصر لكن لن يتم تحميله فعلياً
+            }
+            return element;
+        };
+    </script>
+    
+    <!-- Dashboard API Helper - يضمن استخدام البيانات من API فقط -->
+    <script src="js/dashboard-api.js"></script>
+    
+    <!-- CRM Integration - إضافة قسم CRM للقائمة -->
+    <script src="js/dashboard-crm-integration.js"></script>
+    
+    <!-- React App Container -->
+    <div id="root"></div>
+    
+    <!-- Load React and the dashboard app -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Load the dashboard application after data is ready -->
+    <script>
+        // Wait for data to load before initializing React app
+        function loadDashboard() {
+            // التأكد من أن البيانات من API متاحة
+            if (!window.dataLoaded) {
+                console.warn('⚠️ انتظار تحميل البيانات من API...');
+                setTimeout(loadDashboard, 300);
+                return;
+            }
+            
+            // التأكد من أن window.properties موجودة (حتى لو كانت فارغة)
+            if (!window.properties) {
+                window.properties = [];
+            }
+            if (!window.clients) {
+                window.clients = [];
+            }
+            if (!window.projects) {
+                window.projects = [];
+            }
+            
+            if (window.React && window.ReactDOM) {
+                console.log('🚀 بدء تحميل React Dashboard...');
+                console.log('📊 البيانات المتاحة:');
+                console.log('  ✅ العقارات:', window.properties.length);
+                console.log('  ✅ العملاء:', window.clients.length);
+                console.log('  ✅ المشاريع:', window.projects.length);
+                
+                if (window.properties.length > 0) {
+                    console.log('📋 عينة من العقارات:', window.properties.slice(0, 2).map(p => p.title));
+                }
+                if (window.projects.length > 0) {
+                    console.log('📋 عينة من المشاريع:', window.projects.slice(0, 2).map(p => p.name));
+                }
+                
+                // تحميل React bundle فقط إذا لم يتم تحميله
+                if (!document.querySelector('script[src*="dashboard.bundle.js"]')) {
+                    const script = document.createElement('script');
+                    script.src = 'dist/dashboard.bundle.js';
+                    script.onerror = function() {
+                        console.error('❌ فشل تحميل dashboard.bundle.js');
+                    };
+                    script.onload = function() {
+                        console.log('✅ تم تحميل dashboard.bundle.js بنجاح');
+                        console.log('📊 البيانات المتاحة للـ React:');
+                        console.log('  - العقارات:', window.properties.length);
+                        console.log('  - العملاء:', window.clients.length);
+                        console.log('  - المشاريع:', window.projects.length);
+                    };
+                    document.body.appendChild(script);
+                }
+            } else {
+                // انتظار React
+                console.log('⏳ انتظار تحميل React...');
+                setTimeout(loadDashboard, 300);
+            }
+        }
+        
+        // انتظار تحميل البيانات من API
+        window.addEventListener('dashboardDataLoaded', function(event) {
+            console.log('📥 تم استقبال إشعار تحميل البيانات من API');
+            if (event.detail) {
+                if (event.detail.properties) {
+                    console.log('✅ عدد العقارات المستلمة:', event.detail.properties.length);
+                    window.properties = event.detail.properties;
+                }
+                if (event.detail.clients) {
+                    console.log('✅ عدد العملاء المستلمين:', event.detail.clients.length);
+                    window.clients = event.detail.clients;
+                }
+                if (event.detail.projects) {
+                    console.log('✅ عدد المشاريع المستلمة:', event.detail.projects.length);
+                    window.projects = event.detail.projects;
+                }
+            }
+            
+            // التأكد من أن جميع البيانات متاحة قبل تحميل React
+            console.log('📊 ملخص البيانات المتاحة:');
+            console.log('  - العقارات:', window.properties ? window.properties.length : 0);
+            console.log('  - العملاء:', window.clients ? window.clients.length : 0);
+            console.log('  - المشاريع:', window.projects ? window.projects.length : 0);
+            
+            // إعطاء وقت إضافي للتأكد من تحديث البيانات
+            setTimeout(loadDashboard, 500);
+        });
+        
+        // Also try immediately in case data loaded before this script
+        setTimeout(() => {
+            if (window.dataLoaded && window.properties) {
+                loadDashboard();
+            }
+        }, 500);
+    </script>
+</body>
+</html>
+
